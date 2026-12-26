@@ -1,1 +1,2 @@
-cryptography  # optional, only to compare with a reference library
+# optional: only to compare Ed25519/ECDSA with a reference library
+cryptography
