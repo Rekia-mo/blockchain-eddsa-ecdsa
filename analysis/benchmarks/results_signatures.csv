@@ -1,0 +1,5 @@
+scheme,keygen_mean_us,keygen_median_us,sign_mean_us,sign_median_us,verify_mean_us,verify_median_us,private_key_bytes,public_key_bytes,signature_bytes,signs_per_s,verifies_per_s
+ECDSA (secp256k1),22259.4,21515.1,22471.7,21369.2,44598.1,43849.2,32,64,64,44.5,22.4
+EdDSA (Ed25519),42682.0,42486.0,93300.4,85260.9,90908.1,87308.7,32,32,64,10.7,11.0
+ECDSA (secp256k1) - cryptography,1590.7,,1444.8,,1471.9,,,64,71,,
+EdDSA (Ed25519) - cryptography,107.0,,137.3,,313.0,,,32,64,,

@@ -23,8 +23,23 @@ flaws.
 
 ```bash
 python main.py                  # build a small chain and validate it
-python -m unittest discover -v  # run the test suite
+python -m unittest discover -v  # run the test suite (29 tests)
 ```
+
+### Analysis (member 5)
+
+```bash
+python analysis/attacks/nonce_reuse.py              # ECDSA nonce reuse + short-nonce key recovery
+python analysis/attacks/malleability.py             # (r, n-s) malleation, low-s and S < L defences
+python analysis/attacks/replay.py                   # replay protection + cross-chain caveat
+python analysis/attacks/eddsa_nonce_resistance.py   # why Ed25519 cannot fail like ECDSA's nonce
+python analysis/benchmarks/benchmark_signatures.py  # sign/verify/keygen timings + sizes (CSV)
+python analysis/benchmarks/benchmark_blockchain.py # mining + validation throughput (CSV)
+```
+
+Findings, tables and the critical analysis live in
+[`report/05-analysis.md`](report/05-analysis.md); raw numbers are written
+to `analysis/benchmarks/results_*.csv`.
 
 Python 3.8+, standard library only (`cryptography` is optional, used only to
 cross-check Ed25519 against a reference library).

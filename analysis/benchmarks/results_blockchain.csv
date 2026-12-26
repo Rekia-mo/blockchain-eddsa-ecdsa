@@ -1,0 +1,8 @@
+metric,value
+mining_ms_block_d2,5.26
+mining_ms_block_d3,70.575
+validate_chain_mean_ms,670.2
+validate_blocks_per_s,16.4
+validate_txs_per_s,14.9
+tx_verify_ecdsa_us,45243.7
+tx_verify_eddsa_us,97790.1

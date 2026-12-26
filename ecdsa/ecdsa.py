@@ -59,10 +59,13 @@ def hash_message(message):
     return int.from_bytes(hashlib.sha256(message).digest(), "big")
 
 
-def rfc6979_nonce(private_key, message):
+def rfc6979_nonce(private_key, message, q=None):
+    # deterministic k (RFC 6979, HMAC-SHA256); q = curve order, parameterised
+    # so the official RFC 6979 test vectors (P-256) can be verified directly
+    q = N if q is None else q
     h1 = hashlib.sha256(message).digest()
     x = private_key.to_bytes(32, "big")
-    h = (int.from_bytes(h1, "big") % N).to_bytes(32, "big")
+    h = (int.from_bytes(h1, "big") % q).to_bytes(32, "big")
     V = b"\x01" * 32
     K = b"\x00" * 32
     K = hmac.new(K, V + b"\x00" + x + h, hashlib.sha256).digest()
@@ -72,7 +75,7 @@ def rfc6979_nonce(private_key, message):
     while True:
         V = hmac.new(K, V, hashlib.sha256).digest()
         k = int.from_bytes(V, "big")
-        if 1 <= k < N:
+        if 1 <= k < q:
             return k
         K = hmac.new(K, V + b"\x00", hashlib.sha256).digest()
         V = hmac.new(K, V, hashlib.sha256).digest()
